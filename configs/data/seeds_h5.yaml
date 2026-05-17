@@ -1,0 +1,64 @@
+_target_: src.data.classification.h5.SeedLMDBModule
+data_dir: ${paths.data_dir}/seeds_h5_f16
+path_train: cls_train_656_h5_mt.json
+path_val: cls_val_656_h5_mt.json
+path_test: cls_test_656_h5_mt.json
+base_dirs:
+    - lmdb
+base_dirs_sampling:
+    - uniform # train
+    - all # val
+    - all # test
+batch_size: 96
+max_size:
+    - 224
+    - 224
+num_workers: 8
+multi_task: true
+norm_mean:
+    [
+        4.22958741,
+        4.65815278,
+        5.39422979,
+        6.32516448,
+        6.76696806,
+        7.16166385,
+        7.86540765,
+        7.93326052,
+        9.1059645,
+        9.91032727,
+        11.16287708,
+        11.72479128,
+        12.1569121,
+        13.74582418,
+        19.23847634,
+        24.38652364,
+        26.03572559,
+        29.73527137,
+        30.73630755,
+    ]
+norm_std:
+    [
+        5.05861311,
+        5.6579692,
+        6.59514216,
+        7.83037924,
+        8.43545855,
+        8.96547502,
+        9.85585419,
+        9.90090315,
+        11.31133201,
+        12.21624763,
+        13.53856341,
+        14.13078388,
+        14.65313848,
+        16.18036545,
+        21.36172373,
+        25.82700616,
+        27.215448,
+        30.36092477,
+        31.21115332,
+    ]
+persistent_workers: true
+prefetch_factor: 4
+pin_memory: true
